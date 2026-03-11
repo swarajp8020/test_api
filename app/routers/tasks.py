@@ -1,7 +1,6 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 from typing import Optional
-
 from app.database import get_db
 from app.schemas import TaskCreate, TaskUpdate, TaskResponse, TaskListResponse
 from app.services import (

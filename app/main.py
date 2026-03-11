@@ -1,6 +1,5 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
-
 from app.database import init_db
 from app.routers.tasks import router as tasks_router
 from app.middleware.rate_limit import RateLimitMiddleware

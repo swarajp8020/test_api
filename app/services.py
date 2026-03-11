@@ -1,5 +1,6 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from fastapi import HTTPException
+
 from app.utils.crud import (
     create_task,
     get_task_by_id,
@@ -8,25 +9,23 @@ from app.utils.crud import (
     update_task,
     delete_task
 )
+
 from app.schemas import TaskCreate, TaskUpdate, TaskListResponse
 
 
 async def create_task_service(db: AsyncSession, task_data: TaskCreate):
-
     new_task = await create_task(db, task_data)
-
-
     return new_task
 
 
 async def get_task_by_id_service(db: AsyncSession, task_id: int):
 
-    tasks = await get_tasks(db, page, limit, status)
+    task = await get_task_by_id(db, task_id)
 
-    if not tasks:
+    if not task:
         raise HTTPException(status_code=404, detail="Task not found")
 
-    return tasks
+    return task
 
 
 async def get_tasks_service(
@@ -38,9 +37,7 @@ async def get_tasks_service(
 
     tasks = await get_tasks(db, page, limit, status)
 
-
     total = await count_tasks(db, status)
-
 
     return TaskListResponse(
         total=total,
@@ -61,14 +58,14 @@ async def update_task_service(
     if not task:
         raise HTTPException(status_code=404, detail="Task not found")
 
-    task = await get_task_by_id(db, task_id)
+    updated_task = await update_task(db, task, update_data)
 
     return updated_task
 
 
 async def delete_task_service(db: AsyncSession, task_id: int):
 
-    task = await crud.get_task_by_id(db, task_id)
+    task = await get_task_by_id(db, task_id)
 
     if not task:
         raise HTTPException(status_code=404, detail="Task not found")

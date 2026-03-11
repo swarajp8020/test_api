@@ -1,6 +1,5 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func
-
 from app.models import Task
 from app.schemas import TaskCreate, TaskUpdate
 
